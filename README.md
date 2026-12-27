@@ -83,9 +83,9 @@ things project show "📆Habits"                     # Show project + its todos
 things project show <ID>                           # Show by ID
 things project add "New Project"                   # Create project
 things project add "New Project" --area "Times"    # In an area
-things project edit "Old Name" --name "New Name"   # Rename
+things project edit "Jane Doe" --name "New Name"   # Rename
 things project complete "Done Project"             # Complete
-things project delete "Old Project"                # Trash
+things project delete "John Doe"                # Trash
 ```
 
 ### Tags

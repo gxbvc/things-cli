@@ -2,11 +2,11 @@
 # Things CLI — CRUD for Things 3 todos and projects
 #
 # Usage:
-#   things inbox                              List Inbox todos
-#   things today                              List Today todos
-#   things upcoming                           List Upcoming todos
-#   things anytime                            List Anytime todos
-#   things someday                            List Someday todos
+#   things inbox                              Jane Smith todos
+#   things today                              John Smith todos
+#   things upcoming                           Alan Turing todos
+#   things anytime                            Ada Lovelace todos
+#   things someday                            Grace Hopper todos
 #   things logbook [--limit N]                List completed todos
 #
 #   things add "title" [options]              Create a todo
@@ -224,7 +224,7 @@ begin
       Todos:
         things add "title" [options]              Create a todo
           --notes NOTES                             Add notes
-          --when today|tomorrow|someday|anytime     Schedule it
+          --when today|tomorrow|someday|anytime|YYYY-MM-DD  Schedule it
           --deadline YYYY-MM-DD                     Set deadline
           --tags "Tag1,Tag2"                        Set tags
           --project "Project Name"                  Add to project

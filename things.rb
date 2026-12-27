@@ -167,7 +167,7 @@ class Things
     when "today"
       lines << "  move newTodo to list \"Today\""
     when "tomorrow"
-      lines << "  move newTodo to list \"Tomorrow\""
+      lines << "  schedule newTodo for ((current date) + 1 * days)"
     when "someday"
       lines << "  move newTodo to list \"Someday\""
     when "anytime"
@@ -175,10 +175,18 @@ class Things
     when nil
       # Inbox by default
     else
-      # Try as a date
-      lines << "  set startDate to date \"#{format_date(when_)}\""
-      lines << "  move newTodo to list \"Anytime\""
-      lines << "  set activation date of newTodo to startDate"
+      # Try as a date (Things doesn't allow past activation dates)
+      begin
+        target_date = Date.parse(when_)
+      rescue ArgumentError
+        raise "Invalid --when value: #{when_}. Use today|tomorrow|someday|anytime|YYYY-MM-DD"
+      end
+
+      if target_date <= Date.today
+        lines << "  move newTodo to list \"Today\""
+      else
+        lines << "  schedule newTodo for date \"#{format_date(when_)}\""
+      end
     end
 
     lines << "  return id of newTodo"
@@ -215,7 +223,7 @@ class Things
     when "today"
       lines << "  move t to list \"Today\""
     when "tomorrow"
-      lines << "  move t to list \"Tomorrow\""
+      lines << "  schedule t for ((current date) + 1 * days)"
     when "someday"
       lines << "  move t to list \"Someday\""
     when "anytime"
@@ -224,6 +232,18 @@ class Things
       lines << "  move t to list \"Inbox\""
     when nil
       # no change
+    else
+      begin
+        target_date = Date.parse(when_)
+      rescue ArgumentError
+        raise "Invalid --when value: #{when_}. Use inbox|today|tomorrow|someday|anytime|YYYY-MM-DD"
+      end
+
+      if target_date <= Date.today
+        lines << "  move t to list \"Today\""
+      else
+        lines << "  schedule t for date \"#{format_date(when_)}\""
+      end
     end
 
     lines << "  return name of t"
